@@ -1,0 +1,148 @@
+import '../models/product.dart';
+
+final List<Product> products = [
+  Product(
+    id: "p1",
+    name: "MacBook Pro M3 Max 16-inch",
+    category: "Laptop",
+    imageUrl:
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=600",
+    brand: "Apple",
+    stock: 15,
+    rating: 4.9,
+    reviews: 240,
+    price: 54999000,
+  ),
+  Product(
+    id: "p2",
+    name: "Sony Alpha a7 IV Mirrorless",
+    category: "Camera",
+    imageUrl:
+        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600",
+    brand: "Sony",
+    stock: 8,
+    rating: 4.8,
+    reviews: 185,
+    price: 38500000,
+  ),
+  Product(
+    id: "p3",
+    name: "Nike Air Max 270 React",
+    category: "Shoes",
+    imageUrl:
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600",
+    brand: "Nike",
+    stock: 45,
+    rating: 4.7,
+    reviews: 512,
+    price: 2250000,
+  ),
+  Product(
+    id: "p4",
+    name: "IKEA KIVIK Sofa 3-seat",
+    category: "Furniture",
+    imageUrl:
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=600",
+    brand: "IKEA",
+    stock: 10,
+    rating: 4.5,
+    reviews: 98,
+    price: 8500000,
+  ),
+  Product(
+    id: "p5",
+    name: "Logitech MX Master 3S",
+    category: "Accessories",
+    imageUrl:
+        "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&q=80&w=600",
+    brand: "Logitech",
+    stock: 120,
+    rating: 4.9,
+    reviews: 840,
+    price: 1500000,
+  ),
+  Product(
+    id: "p6",
+    name: "Apple Watch Series 9",
+    category: "Smartwatch",
+    imageUrl:
+        "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&q=80&w=600",
+    brand: "Apple",
+    stock: 32,
+    rating: 4.8,
+    reviews: 310,
+    price: 6499000,
+  ),
+  Product(
+    id: "p7",
+    name: "Samsung Galaxy S24 Ultra",
+    category: "Smartphone",
+    imageUrl:
+        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80&w=600",
+    brand: "Samsung",
+    stock: 25,
+    rating: 4.9,
+    reviews: 420,
+    price: 21999000,
+  ),
+  Product(
+    id: "p8",
+    name: "Adidas Ultraboost 22",
+    category: "Shoes",
+    imageUrl:
+        "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&q=80&w=600",
+    brand: "Adidas",
+    stock: 60,
+    rating: 4.6,
+    reviews: 280,
+    price: 2800000,
+  ),
+  Product(
+    id: "p9",
+    name: "AirPods Pro (2nd Gen)",
+    category: "Audio",
+    imageUrl:
+        "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&q=80&w=600",
+    brand: "Apple",
+    stock: 85,
+    rating: 4.8,
+    reviews: 950,
+    price: 3999000,
+  ),
+  Product(
+    id: "p10",
+    name: "Ray-Ban Aviator Classic",
+    category: "Accessories",
+    imageUrl:
+        "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600",
+    brand: "Ray-Ban",
+    stock: 40,
+    rating: 4.7,
+    reviews: 150,
+    price: 2450000,
+  ),
+  Product(
+    id: "p11",
+    name: "Bose QuietComfort 45",
+    category: "Audio",
+    imageUrl:
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&q=80&w=600",
+    brand: "Bose",
+    stock: 18,
+    rating: 4.8,
+    reviews: 430,
+    price: 4990000,
+  ),
+  Product(
+    id: "p12",
+    name: "Fossil Gen 6 Smartwatch",
+    category: "Smartwatch",
+    imageUrl:
+        "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=600",
+    brand: "Fossil",
+    stock: 22,
+    rating: 4.4,
+    reviews: 88,
+    price: 4200000,
+  ),
+];
