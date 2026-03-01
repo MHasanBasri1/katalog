@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../data/products.dart';
 import 'package:intl/intl.dart';
 
-class ProductHorizontalCard extends StatelessWidget {
+class ProductHorizontalCard extends StatefulWidget {
   final Product product;
 
   const ProductHorizontalCard({super.key, required this.product});
 
+  @override
+  State<ProductHorizontalCard> createState() => _ProductHorizontalCardState();
+}
+
+class _ProductHorizontalCardState extends State<ProductHorizontalCard> {
   @override
   Widget build(BuildContext context) {
     var formatCurrency = NumberFormat.currency(
@@ -14,6 +20,8 @@ class ProductHorizontalCard extends StatelessWidget {
       symbol: 'Rp',
       decimalDigits: 0,
     );
+
+    bool isFavorite = favoriteProducts.contains(widget.product);
 
     return Container(
       width: 170,
@@ -34,18 +42,65 @@ class ProductHorizontalCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(15),
-              child: Image.network(
-                product.imageUrl,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: Image.network(
+                    widget.product.imageUrl,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (isFavorite) {
+                          favoriteProducts.remove(widget.product);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "${widget.product.name} dihapus dari Favorit!",
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        } else {
+                          favoriteProducts.add(widget.product);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "${widget.product.name} ditambahkan ke Favorit!",
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        }
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.9),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: Colors.red,
+                        size: 14,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 12),
           Text(
-            product.name,
+            widget.product.name,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -55,19 +110,19 @@ class ProductHorizontalCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                formatCurrency.format(product.price),
+                formatCurrency.format(widget.product.price),
                 style: const TextStyle(
-                  color: Color(0xFFFF9B44),
+                  color: Color(0xFF1976D2),
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),
               ),
               Row(
                 children: [
-                  const Icon(Icons.star, color: Color(0xFFFF9B44), size: 12),
+                  const Icon(Icons.star, color: Color(0xFF1976D2), size: 12),
                   const SizedBox(width: 2),
                   Text(
-                    product.rating.toString(),
+                    widget.product.rating.toString(),
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -79,7 +134,7 @@ class ProductHorizontalCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            "${product.brand} • Tersisa ${product.stock}",
+            "${widget.product.brand} • Tersisa ${widget.product.stock}",
             style: TextStyle(fontSize: 10, color: Colors.grey.shade500),
           ),
         ],

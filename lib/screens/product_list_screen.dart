@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/products.dart';
 import '../widgets/product_grid_card.dart';
-import 'cart_screen.dart';
+import 'product_detail_screen.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
@@ -14,7 +14,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED), // Peach background
+      backgroundColor: const Color(0xFFF5F7FA), // Peach background
       body: SafeArea(
         child: Column(
           children: [
@@ -91,7 +91,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFF9B44),
+                              color: const Color(0xFF1976D2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Row(
@@ -116,36 +116,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 15),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const CartScreen(),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(15),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.02),
-                            blurRadius: 5,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.shopping_cart_outlined,
-                        color: Colors.black87,
-                        size: 20,
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -164,7 +134,18 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 ),
                 itemCount: products.length,
                 itemBuilder: (context, index) {
-                  return ProductGridCard(product: products[index]);
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              ProductDetailScreen(product: products[index]),
+                        ),
+                      );
+                    },
+                    child: ProductGridCard(product: products[index]),
+                  );
                 },
               ),
             ),

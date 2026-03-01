@@ -145,4 +145,103 @@ final List<Product> products = [
     reviews: 88,
     price: 4200000,
   ),
+  Product(
+    id: "p13",
+    name: "Sony PlayStation 5 Console",
+    category: "Gaming",
+    imageUrl:
+        "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&q=80&w=600",
+    brand: "Sony",
+    stock: 10,
+    rating: 4.9,
+    reviews: 1200,
+    price: 8500000,
+  ),
+  Product(
+    id: "p14",
+    name: "Nintendo Switch OLED",
+    category: "Gaming",
+    imageUrl:
+        "https://images.unsplash.com/photo-1628190772021-e73cd8063212?auto=format&fit=crop&q=80&w=600",
+    brand: "Nintendo",
+    stock: 25,
+    rating: 4.8,
+    reviews: 800,
+    price: 4500000,
+  ),
+  Product(
+    id: "p15",
+    name: "GoPro HERO 12 Black",
+    category: "Camera",
+    imageUrl:
+        "https://images.unsplash.com/photo-1549480665-68fb4645228c?auto=format&fit=crop&q=80&w=600",
+    brand: "GoPro",
+    stock: 14,
+    rating: 4.7,
+    reviews: 350,
+    price: 6100000,
+  ),
+  Product(
+    id: "p16",
+    name: "DJI Mini 3 Pro Drone",
+    category: "Camera",
+    imageUrl:
+        "https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&q=80&w=600",
+    brand: "DJI",
+    stock: 5,
+    rating: 4.9,
+    reviews: 410,
+    price: 11500000,
+  ),
+  Product(
+    id: "p17",
+    name: "Samsung Galaxy Tab S9",
+    category: "Tablet",
+    imageUrl:
+        "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&q=80&w=600",
+    brand: "Samsung",
+    stock: 18,
+    rating: 4.8,
+    reviews: 290,
+    price: 12500000,
+  ),
+  Product(
+    id: "p18",
+    name: "Converse Chuck Taylor",
+    category: "Shoes",
+    imageUrl:
+        "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&q=80&w=600",
+    brand: "Converse",
+    stock: 45,
+    rating: 4.6,
+    reviews: 620,
+    price: 1100000,
+  ),
+  Product(
+    id: "p19",
+    name: "Herschel Classic Backpack",
+    category: "Accessories",
+    imageUrl:
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600",
+    brand: "Herschel",
+    stock: 35,
+    rating: 4.7,
+    reviews: 215,
+    price: 1200000,
+  ),
+  Product(
+    id: "p20",
+    name: "Logitech G Pro X Wireless",
+    category: "Accessories",
+    imageUrl:
+        "https://images.unsplash.com/photo-1606275825319-357d3da4841d?auto=format&fit=crop&q=80&w=600",
+    brand: "Logitech",
+    stock: 28,
+    rating: 4.8,
+    reviews: 540,
+    price: 2450000,
+  ),
 ];
+
+// List global buat simpan State sementara (karena dummy purwarupa)
+final List<Product> favoriteProducts = [];

@@ -71,7 +71,7 @@ class ProductVerticalCard extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.star,
-                            color: Color(0xFFFF9B44),
+                            color: Color(0xFF1976D2),
                             size: 12,
                           ),
                           const SizedBox(width: 4),
@@ -146,13 +146,13 @@ class ProductVerticalCard extends StatelessWidget {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFE0B2).withOpacity(0.5),
+                            color: const Color(0xFFBBDEFB).withOpacity(0.5),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
                             formatCurrency.format(product.price),
                             style: const TextStyle(
-                              color: Color(0xFFFF9B44),
+                              color: Color(0xFF1976D2),
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
                             ),

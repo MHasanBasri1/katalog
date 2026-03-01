@@ -6,7 +6,7 @@ class AccountSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED),
+      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: const Text(
           "Pengaturan Akun",
@@ -43,37 +43,6 @@ class AccountSettingsScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.email_outlined),
             title: const Text("Ubah Email"),
-            trailing: const Icon(Icons.chevron_right),
-            tileColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
-            onTap: () {},
-          ),
-          const SizedBox(height: 10),
-          ListTile(
-            leading: const Icon(Icons.phone_outlined),
-            title: const Text("Nomor Telepon"),
-            trailing: const Icon(Icons.chevron_right),
-            tileColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
-            onTap: () {},
-          ),
-          const SizedBox(height: 30),
-          const Text(
-            "Alamat Pengiriman",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 15),
-          ListTile(
-            leading: const Icon(Icons.location_on_outlined),
-            title: const Text("Kelola Alamat"),
             trailing: const Icon(Icons.chevron_right),
             tileColor: Colors.white,
             shape: RoundedRectangleBorder(

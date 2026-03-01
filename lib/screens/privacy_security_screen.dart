@@ -13,7 +13,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED),
+      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: const Text(
           "Keamanan & Privasi",
@@ -52,7 +52,7 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
             title: const Text("Gunakan Sidik Jari / Face ID"),
             trailing: Switch(
               value: _isFaceIdEnabled,
-              activeColor: const Color(0xFFFF9B44),
+              activeColor: const Color(0xFF1976D2),
               onChanged: (val) {
                 setState(() {
                   _isFaceIdEnabled = val;

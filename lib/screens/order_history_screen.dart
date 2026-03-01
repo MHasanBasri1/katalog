@@ -8,7 +8,7 @@ class OrderHistoryScreen extends StatelessWidget {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: const Color(0xFFFCF6ED),
+        backgroundColor: const Color(0xFFF5F7FA),
         appBar: AppBar(
           title: const Text(
             "Riwayat Pesanan",
@@ -22,9 +22,9 @@ class OrderHistoryScreen extends StatelessWidget {
           centerTitle: true,
           iconTheme: const IconThemeData(color: Colors.black87),
           bottom: const TabBar(
-            labelColor: Color(0xFFFF9B44),
+            labelColor: Color(0xFF1976D2),
             unselectedLabelColor: Colors.grey,
-            indicatorColor: Color(0xFFFF9B44),
+            indicatorColor: Color(0xFF1976D2),
             indicatorWeight: 3,
             tabs: [
               Tab(text: "Sedang Dikemas"),

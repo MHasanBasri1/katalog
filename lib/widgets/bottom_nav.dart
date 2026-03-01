@@ -38,7 +38,7 @@ class PlugProBottomNav extends StatelessWidget {
           type: BottomNavigationBarType.fixed,
           currentIndex: currentIndex,
           onTap: onTap,
-          selectedItemColor: const Color(0xFFFF9B44),
+          selectedItemColor: const Color(0xFF1976D2),
           unselectedItemColor: Colors.grey.shade400,
           selectedLabelStyle: const TextStyle(
             fontSize: 10,

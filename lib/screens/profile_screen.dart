@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'account_settings_screen.dart';
-import 'order_history_screen.dart';
-import 'privacy_security_screen.dart';
 import 'help_center_screen.dart';
+import 'login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -15,7 +15,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // State untuk data profil
   String _userName = "John Doe";
   String _userEmail = "john.doe@example.com";
-  bool _isNotificationEnabled = true;
 
   // Controller untuk dialog edit
   final TextEditingController _nameController = TextEditingController();
@@ -106,14 +105,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text("Profil berhasil diperbarui!"),
-                          backgroundColor: Color(0xFFFF9B44),
+                          backgroundColor: Color(0xFF1976D2),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF9B44),
+                    backgroundColor: const Color(0xFF1976D2),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
@@ -187,7 +186,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED), // Peach background default
+      backgroundColor: const Color(0xFFF5F7FA), // Peach background default
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -231,7 +230,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFFF9B44),
+                              color: const Color(0xFF1976D2),
                               width: 3,
                             ),
                           ),
@@ -252,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             child: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFF9B44),
+                                color: const Color(0xFF1976D2),
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: Colors.white,
@@ -307,38 +306,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-
-                  // Label Member VIP/Premium
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFE0B2).withOpacity(0.5),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.workspace_premium,
-                          size: 16,
-                          color: Color(0xFFFF9B44),
-                        ),
-                        SizedBox(width: 4),
-                        Text(
-                          "Member Gold",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFFFF9B44),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -354,45 +321,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const AccountSettingsScreen(),
-                  ),
-                );
-              },
-            ),
-            _buildMenuTile(
-              icon: Icons.shopping_bag_outlined,
-              title: "Riwayat Pesanan",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const OrderHistoryScreen(),
-                  ),
-                );
-              },
-            ),
-            _buildMenuTile(
-              icon: Icons.notifications_none_rounded,
-              title: "Notifikasi",
-              trailingIcon: Switch(
-                value: _isNotificationEnabled,
-                activeColor: const Color(0xFFFF9B44),
-                onChanged: (val) {
-                  setState(() {
-                    _isNotificationEnabled =
-                        val; // Mengubah status tombol switch
-                  });
-                },
-              ),
-              onTap: () {},
-            ),
-            _buildMenuTile(
-              icon: Icons.shield_outlined,
-              title: "Keamanan & Privasi",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const PrivacySecurityScreen(),
                   ),
                 );
               },
@@ -438,8 +366,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       ElevatedButton(
-                        onPressed: () =>
-                            Navigator.pop(context), // pura-puranya beres
+                        onPressed: () async {
+                          final prefs = await SharedPreferences.getInstance();
+                          await prefs.remove('isLoggedIn');
+
+                          if (!mounted) return;
+                          Navigator.pop(context); // Tutup dialog
+                          Navigator.of(context).pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (context) => const LoginScreen(),
+                            ),
+                            (Route<dynamic> route) => false,
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.red,
                           shape: RoundedRectangleBorder(

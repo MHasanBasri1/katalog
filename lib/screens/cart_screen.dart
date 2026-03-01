@@ -36,7 +36,7 @@ class _CartScreenState extends State<CartScreen> {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED),
+      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: const Text(
           "Keranjang",
@@ -84,7 +84,7 @@ class _CartScreenState extends State<CartScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF9B44),
+              backgroundColor: const Color(0xFF1976D2),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -157,7 +157,7 @@ class _CartScreenState extends State<CartScreen> {
                     Text(
                       formatCurrency.format(product.price),
                       style: const TextStyle(
-                        color: Color(0xFFFF9B44),
+                        color: Color(0xFF1976D2),
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
@@ -285,7 +285,7 @@ class _CartScreenState extends State<CartScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF9B44),
+                  backgroundColor: const Color(0xFF1976D2),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),

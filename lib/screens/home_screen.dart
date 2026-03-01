@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/products.dart';
 import '../widgets/product_horizontal_card.dart';
 import 'product_list_screen.dart';
+import 'product_detail_screen.dart';
 import 'cart_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFFF9B44) : Colors.white,
+        color: isSelected ? const Color(0xFF1976D2) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isSelected ? Colors.transparent : Colors.grey.shade200,
@@ -49,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFFFF9B44) : Colors.transparent,
+        color: isSelected ? const Color(0xFF1976D2) : Colors.transparent,
         borderRadius: BorderRadius.circular(15),
       ),
       child: Row(
@@ -76,68 +77,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED), // Peach background
+      backgroundColor: const Color(0xFFF5F7FA), // Peach background
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        const Text(
-                          "Katalog Produk",
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.black87,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const CartScreen(),
-                              ),
-                            );
-                          },
-                          child: const Icon(
-                            Icons.shopping_bag_rounded,
-                            color: Color(0xFFFF9B44),
-                            size: 28,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(15),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.02),
-                            blurRadius: 5,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.notifications_none_rounded,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Search Bar
+              // Header - Lonceng & Search Bar
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -193,12 +139,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       height: 55,
                       width: 55,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFE0B2).withOpacity(0.5),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.02),
+                            blurRadius: 5,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: const Icon(
-                        Icons.tune_rounded,
-                        color: Color(0xFFFF9B44),
+                        Icons.notifications_none_rounded,
+                        color: Colors.black87,
                       ),
                     ),
                   ],
@@ -228,14 +181,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFFFB74D), Color(0xFFFF9B44)],
+                    colors: [Color(0xFF2196F3), Color(0xFF1976D2)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(25),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFF9B44).withOpacity(0.3),
+                      color: const Color(0xFF1976D2).withOpacity(0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 10),
                     ),
@@ -298,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: const Text(
                               "Belanja Sekarang",
                               style: TextStyle(
-                                color: Color(0xFFFF9B44),
+                                color: Color(0xFF1976D2),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),
@@ -393,7 +346,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const ProductListScreen(),
+                            builder: (context) =>
+                                ProductDetailScreen(product: products[index]),
                           ),
                         );
                       },

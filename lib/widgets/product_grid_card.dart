@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../data/products.dart';
 import 'package:intl/intl.dart';
 
-class ProductGridCard extends StatelessWidget {
+class ProductGridCard extends StatefulWidget {
   final Product product;
 
   const ProductGridCard({super.key, required this.product});
 
+  @override
+  State<ProductGridCard> createState() => _ProductGridCardState();
+}
+
+class _ProductGridCardState extends State<ProductGridCard> {
   @override
   Widget build(BuildContext context) {
     var formatCurrency = NumberFormat.currency(
@@ -14,6 +20,8 @@ class ProductGridCard extends StatelessWidget {
       symbol: 'Rp',
       decimalDigits: 0,
     );
+
+    bool isFavorite = favoriteProducts.contains(widget.product);
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -37,7 +45,7 @@ class ProductGridCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15),
                   child: Image.network(
-                    product.imageUrl,
+                    widget.product.imageUrl,
                     width: double.infinity,
                     height: double.infinity,
                     fit: BoxFit.cover,
@@ -54,24 +62,39 @@ class ProductGridCard extends StatelessWidget {
                   right: 8,
                   child: GestureDetector(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            "${product.name} ditambahkan ke keranjang!",
-                          ),
-                          duration: const Duration(seconds: 1),
-                        ),
-                      );
+                      setState(() {
+                        if (isFavorite) {
+                          favoriteProducts.remove(widget.product);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "${widget.product.name} dihapus dari Favorit!",
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        } else {
+                          favoriteProducts.add(widget.product);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "${widget.product.name} ditambahkan ke Favorit!",
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        }
+                      });
                     },
                     child: Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFF9B44),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
-                        Icons.add_shopping_cart,
-                        color: Colors.white,
+                      child: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: Colors.red,
                         size: 16,
                       ),
                     ),
@@ -82,16 +105,16 @@ class ProductGridCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            product.name,
+            widget.product.name,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 4),
           Text(
-            formatCurrency.format(product.price),
+            formatCurrency.format(widget.product.price),
             style: const TextStyle(
-              color: Color(0xFFFF9B44),
+              color: Color(0xFF1976D2),
               fontWeight: FontWeight.bold,
               fontSize: 13,
             ),
@@ -104,10 +127,10 @@ class ProductGridCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.star, color: Color(0xFFFF9B44), size: 14),
+                  const Icon(Icons.star, color: Color(0xFF1976D2), size: 14),
                   const SizedBox(width: 4),
                   Text(
-                    product.rating.toString(),
+                    widget.product.rating.toString(),
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -117,7 +140,7 @@ class ProductGridCard extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  product.brand,
+                  widget.product.brand,
                   style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -6,7 +6,7 @@ class HelpCenterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF6ED),
+      backgroundColor: const Color(0xFFF5F7FA),
       appBar: AppBar(
         title: const Text(
           "Pusat Bantuan",
@@ -94,8 +94,8 @@ class HelpCenterScreen extends StatelessWidget {
           title,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
-        collapsedIconColor: const Color(0xFFFF9B44),
-        iconColor: const Color(0xFFFF9B44),
+        collapsedIconColor: const Color(0xFF1976D2),
+        iconColor: const Color(0xFF1976D2),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
         children: [
